@@ -1,0 +1,73 @@
+{
+  "name": "pdv-restaurante",
+  "homepage": "./",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PDV para Restaurante com Electron",
+  "author": "khalil ravikson",
+  "main": "main.cjs",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node postbuild.js",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "server": "nodemon ./server/server.cjs",
+    "electron:dev": "concurrently -k \"npm:dev\" \"npm:server\" \"echo '✅ Servidores prontos, iniciando Electron...' && wait-on tcp:5173 tcp:3001 && electron .\"",    "package": "npm run build && electron-builder",
+    "package:all": "npm run build && electron-builder --linux --win",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "bootstrap": "^5.3.8",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "electron-is-dev": "^2.0.0",
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "react": "^18.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-csv": "^2.2.2",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.9.1",
+    "recharts": "^3.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.3",
+    "concurrently": "^8.2.2",
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3",
+    "eslint": "^9.35.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.4.0",
+    "nodemon": "^3.1.10",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.khalil.pdvrestaurante",
+    "productName": "PDVRestaurante",
+    "files": [
+      "main.cjs",
+      "dist/**/*",
+      "server/**/*",
+      "!server/node_modules/**/*",
+      "!server/.env",
+      "!server/docker.env"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

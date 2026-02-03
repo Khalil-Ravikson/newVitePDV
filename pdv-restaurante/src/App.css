@@ -1,0 +1,97 @@
+/* client/src/App.css */
+:root {
+  --bg-color: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --sidebar-bg: #222;
+  --text-color: #f0f0f0;
+  --primary-color: #4caf50; /* Verde */
+  --secondary-color: #f39c12; /* Laranja/Amarelo */
+  --danger-color: #e74c3c; /* Vermelho */
+  --accent-color: #3498db; /* Azul */
+  --border-color: #444;
+}
+
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Navbar e Sidebar */
+.navbar-dark {
+  background-color: var(--sidebar-bg) !important;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0; /* Impede que a navbar encolha */
+}
+
+.main-layout {
+  display: flex;
+  flex-grow: 1; /* Faz esta linha ocupar o resto da altura */
+  overflow: hidden; /* Previne barras de rolagem duplas */
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg);
+  width: 250px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 1rem;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  text-decoration: none; /* Adicionado para NavLink */
+  display: block; /* Adicionado para NavLink */
+}
+
+.sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+/* A classe 'active' será adicionada automaticamente pelo NavLink */
+.sidebar .nav-link.active {
+  background-color: var(--accent-color);
+  color: white;
+  border-left: 3px solid var(--primary-color);
+}
+
+/* Conteúdo Principal */
+.main-content {
+  flex-grow: 1; /* Ocupa todo o espaço restante */
+  overflow-y: auto; /* Adiciona scroll apenas se necessário */
+  padding: 1.5rem;
+}
+
+/* ... (O restante do seu CSS para cards, modal, etc. continua aqui) ... */
+#tablesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+.table-card {
+  color: white; cursor: pointer; transition: all 0.2s ease-in-out; border: none; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.table-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); }
+.table-available { background-color: var(--primary-color); }
+.table-occupied { background-color: var(--danger-color); }
+.table-reserved { background-color: var(--secondary-color); }
+.modal-content { background-color: var(--card-bg); border: 1px solid var(--border-color); }
+.modal-header, .modal-footer { border-bottom: 1px solid var(--border-color); border-top: 1px solid var(--border-color); }
+.btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+.order-summary { background-color: var(--bg-color); border-radius: 8px; padding: 15px; height: 100%; }
+.product-card { cursor: pointer; transition: all 0.2s; background-color: #333; border: 1px solid var(--border-color); }
+.product-card:hover { background-color: #444; transform: scale(1.03); }
+.order-item { border-left: 4px solid var(--accent-color); background-color: #333; }
+.category-btn.active { background-color: var(--accent-color); color: white; border-color: var(--accent-color); }

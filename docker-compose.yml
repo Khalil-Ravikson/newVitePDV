@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db-local:
+    image: postgres:15-alpine
+    container_name: pdv-postgres-local
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pdv_postgres_data_local:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  backend:
+    build:
+      # O contexto é a pasta do projeto principal
+      context: ./pdv-restaurante
+      dockerfile: ../Dockerfile.backend # Usa o Dockerfile que está na pasta de cima
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./pdv-restaurante/server:/app/server
+    networks:
+      - app-network
+    depends_on:
+      - db-local
+    env_file:
+      - ./pdv-restaurante/docker.env
+
+  frontend:
+    build:
+      # O contexto também é a pasta do projeto principal
+      context: ./pdv-restaurante
+      dockerfile: ../Dockerfile.frontend # Usa o Dockerfile que está na pasta de cima
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  pdv_postgres_data_local:
